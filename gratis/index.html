@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<!-- As variáveis das fontes vão aqui no html: o CSS da home redefine elas no :root
+     apontando pra si mesmas, e sem a classe do Next elas ficariam vazias. -->
+<html lang="pt-BR" style="--font-dm:'DM Sans','DM Sans Fallback',system-ui,sans-serif;--font-barlow:'Barlow Condensed','Barlow Condensed Fallback',sans-serif">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Almaz Store | 1 jogo grátis na sua Steam</title>
+<meta name="description" content="Escolha um jogo e libere na sua Steam, de graça e pra sempre.">
+<meta property="og:title" content="Almaz Store | 1 jogo grátis na sua Steam">
+<meta property="og:description" content="Escolha um jogo e libere na sua Steam, de graça e pra sempre.">
+<meta property="og:image" content="https://almazstore.com.br/assets/logo-180.png">
+<link rel="icon" href="/assets/logo-128.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+
+<!-- Microsoft Clarity (mesmo projeto da página principal) -->
+<script>
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xeud5hnipq");
+</script>
+
+<!-- Meta Pixel (o mesmo da home). Desligado em localhost. -->
+<script>
+if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname) || location.protocol === 'file:') {
+  window.fbq = function() {};
+} else {
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)
+  }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2215337222700477');
+  fbq('track', 'PageView');
+}
+</script>
+
+<!-- Mesmo CSS da home: topo, botões, cartões e catálogo são os dela. -->
+<link rel="stylesheet" href="/assets/layout/css/17pfj2fpjo-7a.css">
+<style>
+  /* ===== copiado da home (index.html), pra ficar igual ===== */
+  a.btn-green,a.btn-outline{text-decoration:none;text-align:center}
+  a.btn-green:not(.flex),a.btn-outline:not(.flex){display:inline-block}
+  .btn-green{cursor:pointer}
+  .text-primary{color:#C99BFF}
+  .section-badge{color:#C99BFF}
+  .promo-bar{background:#8C00F2}
+  .btn-green{background:linear-gradient(180deg,#D7B6FF 0%,#B57AFF 100%);color:#12051F;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(140,0,242,.35)}
+  .btn-green:hover{background:linear-gradient(180deg,#E3CBFF 0%,#C08DFF 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 30px rgba(140,0,242,.5)}
+  .gamer-card-premium{border-color:rgba(181,122,255,.14)}
+  h1,h2,h3{text-wrap:balance}
+  p,li{text-wrap:pretty}
+  .hero-sub{text-transform:none;font-weight:500;color:rgba(255,255,255,.45);line-height:1.35;letter-spacing:0}
+  .passo{padding-bottom:5.75rem}
+  .nav-logo{white-space:nowrap}
+  @media (max-width:420px){.nav-logo{font-size:22px!important}.nav-online{display:none!important}}
+  .br-mob{display:none}
+  @media (max-width:767px){.br-mob{display:inline}.promo-pc{display:none}}
+  .cat-nome{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}
+  .cat-busca{position:relative;max-width:620px;margin:0 auto}
+  .cat-busca svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:rgba(201,155,255,.8);pointer-events:none}
+  .cat-busca input{width:100%;background:#0b0910;border:1px solid rgba(181,122,255,.28);border-radius:14px;padding:15px 16px 15px 48px;color:#fff;font-family:var(--font-dm);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .cat-busca input::placeholder{color:rgba(255,255,255,.35)}
+  .cat-busca input:focus{border-color:#B57AFF;box-shadow:0 0 0 3px rgba(140,0,242,.25)}
+  .cat-busca input::-webkit-search-cancel-button{display:none}
+  .cat-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:980px}
+  .cat-chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:rgba(255,255,255,.65);padding:8px 15px;border-radius:999px;font-family:var(--font-barlow);font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:all .2s}
+  .cat-chip:hover{border-color:rgba(181,122,255,.5);color:#fff}
+  @media (max-width:767px){
+    .cat-chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-left:-24px;margin-right:-24px;padding:2px 24px 6px;scrollbar-width:none}
+    .cat-chips::-webkit-scrollbar{display:none}
+  }
+  .cat-info{text-align:center;color:rgba(255,255,255,.4);font-family:var(--font-dm);font-size:13px;margin:16px 0 22px;min-height:20px}
+  .cat-tags{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+  .cat-tag{font-family:var(--font-dm);font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:5px;background:rgba(0,0,0,.55);color:rgba(255,255,255,.75)}
+  .cat-tag.ok{color:#4ade80}
+  .cat-semarte{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;background:linear-gradient(135deg,#1a0d2b,#0a0a0a);font-family:var(--font-barlow);font-weight:900;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.75)}
+
+  /* ===== desta página ===== */
+  /* arte do jogo atrás do topo (o mesmo do "hero imersivo" da home roxa) */
+  .g-fundo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 20%;opacity:.28;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 100%)}
+  .g-capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .g-campo{position:relative}
+  .g-campo + .g-campo{margin-top:12px}
+  .g-campo label{display:block;text-align:left;font-family:var(--font-barlow);font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 6px 2px}
+  .g-msg{min-height:20px;margin-top:10px;font-size:14px;color:#ff7a7a;font-family:var(--font-dm)}
+  .g-key{font-family:var(--font-barlow);font-weight:900;font-size:clamp(28px,8vw,40px);letter-spacing:.06em;color:#fff;line-height:1}
+  .oculto{display:none!important}
+</style>
+</head>
+<body class="antialiased bg-black text-white">
+
+<div class="promo-bar">1 JOGO GRÁTIS<span class="promo-pc"> NA SUA STEAM</span> · <span class="font-black">TEU PRA SEMPRE</span></div>
+
+<nav class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-[1280px] mx-auto px-6 h-[70px] flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/" class="nav-logo text-[28px] font-black tracking-tight" style="font-family:var(--font-barlow)">ALMAZ <span class="text-primary">STORE</span></a>
+      <div class="nav-online flex items-center gap-1.5 bg-[#22c55e]/10 border border-[#22c55e]/25 px-2 py-0.5 rounded-full mt-0.5">
+        <span class="status-dot-pulse"></span>
+        <span class="text-[9px] font-black text-[#22c55e] tracking-[0.1em]" style="font-family:var(--font-barlow)">ONLINE</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== TOPO: jogo escolhido + cadastro ===================== -->
+<section id="passo-cadastro" class="relative pt-6 pb-6 lg:pt-10 lg:pb-8 overflow-hidden oculto">
+  <div class="g-fundo" id="fundo"></div>
+  <div class="absolute inset-0 z-0 opacity-40" style="background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);background-size:40px 40px"></div>
+  <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-center">
+      <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[3.3rem] xl:text-[3.5rem] font-black uppercase leading-[1] tracking-tighter mb-5">LIBERE<br><span class="text-primary" id="nome-jogo">SEU JOGO</span><br>NA SUA STEAM.<br>
+          <span class="hero-sub text-white/30 text-[1.2rem] tracking-normal block mt-2" style="font-family:var(--font-dm)">De graça e pra sempre. <a href="#escolha" id="trocar" class="text-primary underline">Trocar de jogo</a></span>
+        </h1>
+
+        <form id="form" novalidate class="w-full max-w-[450px]">
+          <div class="g-campo cat-busca">
+            <label for="email">Seu e-mail</label>
+            <div class="relative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg>
+              <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" required>
+            </div>
+          </div>
+          <div class="g-campo cat-busca">
+            <label for="whats">Seu WhatsApp</label>
+            <div class="relative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></svg>
+              <input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
+            </div>
+          </div>
+          <button class="btn-green px-8 py-4 text-[13px] sm:text-[14px] whitespace-nowrap text-center font-bold w-full mt-5" id="enviar" type="submit">LIBERAR MEU JOGO</button>
+          <div class="g-msg" id="msg" role="alert"></div>
+        </form>
+
+        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-4 lg:gap-6 text-[12px] text-primary/80 font-bold" style="font-family:var(--font-barlow)">
+          <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Download pelos servidores da Steam</span>
+          <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>Sem cartão</span>
+          <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>1 jogo por PC</span>
+        </div>
+      </div>
+      <div class="w-full flex items-center justify-center">
+        <div id="arte" class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] bg-black"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRONTO: key + download ===================== -->
+<section id="passo-pronto" class="relative pt-6 pb-6 lg:pt-10 lg:pb-8 overflow-hidden oculto">
+  <div class="g-fundo" id="fundo2"></div>
+  <div class="absolute inset-0 z-0 opacity-40" style="background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);background-size:40px 40px"></div>
+  <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-center">
+      <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[3.3rem] xl:text-[3.5rem] font-black uppercase leading-[1] tracking-tighter mb-5"><span class="text-primary" id="nome-jogo2">SEU JOGO</span><br>TÁ LIBERADO.<br>
+          <span class="hero-sub text-white/30 text-[1.2rem] tracking-normal block mt-2" style="font-family:var(--font-dm)">Essa é a sua key. Guarda ela.</span>
+        </h1>
+
+        <div class="gamer-card-premium w-full max-w-[450px] p-6 mb-6 text-center lg:text-left">
+          <p class="section-badge" style="margin-bottom:10px">SUA KEY</p>
+          <div class="flex items-center justify-center lg:justify-start gap-4 flex-wrap">
+            <span class="g-key" id="key">ALMAZ-XXXX-XXXX</span>
+            <button type="button" id="copiar" class="btn-outline px-5 py-2 text-[12px]">COPIAR</button>
+          </div>
+        </div>
+
+        <p class="text-white/50 text-base max-w-[450px] mb-6 leading-relaxed oculto" id="aviso-cel" style="font-family:var(--font-dm)">No celular não roda: o ALMAZ é pro PC. Abre <b class="text-white">almazstore.com.br/gratis</b> no computador e cadastra o mesmo e-mail que a sua key aparece de novo.</p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8 w-full sm:w-auto">
+          <a href="#" id="baixar" rel="noopener" class="btn-green px-8 py-4 text-[13px] sm:text-[14px] whitespace-nowrap text-center font-bold w-full sm:w-auto">BAIXAR O ALMAZ GRÁTIS</a>
+          <a href="#" id="grupo" target="_blank" rel="noopener" class="btn-outline px-8 py-4 text-[13px] sm:text-[14px] whitespace-nowrap text-center font-bold w-full sm:w-auto oculto">GRUPO DE LANÇAMENTOS</a>
+        </div>
+        <p class="text-white/50 text-base max-w-[450px] mb-6 leading-relaxed oculto" id="sem-download" style="font-family:var(--font-dm)">O download sai em instantes. Guarda a key e volta aqui daqui a pouco.</p>
+      </div>
+      <div class="w-full flex items-center justify-center">
+        <div id="arte2" class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] bg-black"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 PASSOS (o mesmo bloco da home) ===================== -->
+<section id="passos" class="py-24 relative overflow-hidden oculto">
+  <div class="max-w-[1280px] mx-auto px-6 text-center relative z-10">
+    <p class="section-badge">SIMPLES ASSIM</p>
+    <h2 class="text-[2rem] md:text-[3rem] lg:text-[4rem] font-black uppercase leading-[0.95] mb-12 sm:mb-16">3 PASSOS. POUCOS MINUTOS.<br><span class="text-primary">JOGANDO HOJE.</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="passo gamer-card-premium p-8 text-center relative">
+        <h3 class="text-[18px] font-black uppercase tracking-tight mb-3">BAIXA E ABRE</h3>
+        <p class="text-white/40 text-sm leading-relaxed" style="font-family:var(--font-dm)">Extrai o arquivo e abre o ALMAZ.exe como administrador.</p>
+        <span class="absolute bottom-4 right-6 text-[4rem] font-black text-primary/15 leading-none select-none">01</span>
+      </div>
+      <div class="passo gamer-card-premium p-8 text-center relative">
+        <h3 class="text-[18px] font-black uppercase tracking-tight mb-3">COLA A KEY</h3>
+        <p class="text-white/40 text-sm leading-relaxed" style="font-family:var(--font-dm)">Clica em Liberar meu jogo. A Steam fecha e reabre sozinha.</p>
+        <span class="absolute bottom-4 right-6 text-[4rem] font-black text-primary/15 leading-none select-none">02</span>
+      </div>
+      <div class="passo gamer-card-premium p-8 text-center relative">
+        <h3 class="text-[18px] font-black uppercase tracking-tight mb-3">JOGA NA SUA STEAM</h3>
+        <p class="text-white/40 text-sm leading-relaxed" style="font-family:var(--font-dm)">Clica em Instalar pela Steam. O download vem dos servidores da Steam.</p>
+        <span class="absolute bottom-4 right-6 text-[4rem] font-black text-primary/15 leading-none select-none">03</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESCOLHA (o catálogo da home) ===================== -->
+<section id="escolha" class="py-12 relative w-full oculto">
+  <div class="text-center mb-10 px-6">
+    <p class="section-badge">1 JOGO GRÁTIS</p>
+    <h2 class="text-[2rem] md:text-[3rem] lg:text-[4rem] font-black uppercase leading-[0.95]" style="font-family:var(--font-barlow)">QUAL JOGO VOCÊ <span class="text-primary">QUER LIBERAR?</span></h2>
+    <p class="text-white/40 mt-4" style="font-family:var(--font-dm)">Pesquisa o jogo e toca nele.</p>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="cat-busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" placeholder="Qual jogo você procura?" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar jogo">
+    </div>
+    <p class="cat-info" id="info" aria-live="polite"></p>
+  </div>
+  <div id="grade" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 px-6 max-w-[1280px] mx-auto"></div>
+</section>
+
+<footer class="py-10 text-center text-white/30 text-[12px] border-t border-white/5" style="font-family:var(--font-dm)">
+  1 jogo grátis por PC. Pra liberar todos os outros, é o acesso completo dentro do launcher.
+</footer>
+
+<script>
+(function () {
+  // Em localhost fala com o servidor de teste (2-MEMBROS/_dev-gratis.js), nunca com o de produção.
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:5099' : 'https://keys-lhkl.onrender.com';
+  // Os que abrem a grade antes da busca (todos conferidos como liberáveis).
+  var POPULARES = [[271590,'GTA V'],[1174180,'Red Dead Redemption 2'],[1245620,'Elden Ring'],[1091500,'Cyberpunk 2077'],[1551360,'Forza Horizon 5'],[2050650,'Resident Evil 4'],[292030,'The Witcher 3'],[1593500,'God of War'],[227300,'Euro Truck Simulator 2'],[367520,'Hollow Knight']];
+  var qs = new URLSearchParams(location.search);
+  var src = (qs.get('src') || qs.get('utm_source') || 'direto').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) || 'direto';
+  var jogo = null;
+  var cfg = { download: '', grupo: '' };
+  var celular = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  var $ = function (id) { return document.getElementById(id); };
+  function json(r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); }
+
+  // ---------- artes da Steam ----------
+  var ST = 'https://cdn.akamai.steamstatic.com/steam/apps/';
+  var ST2 = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/';
+  function imgSteam(id, arquivo, cls, lazy) {
+    var img = document.createElement('img');
+    img.alt = ''; img.className = cls || '';
+    if (lazy) img.loading = 'lazy';
+    var tentativas = [ST + id + '/' + arquivo, ST2 + id + '/' + arquivo, ST + id + '/header.jpg', ST2 + id + '/header.jpg'];
+    var i = 0;
+    img.onerror = function () {
+      i++;
+      if (i < tentativas.length) img.src = tentativas[i];
+      else { img.style.display = 'none'; var d = document.createElement('div'); d.className = 'cat-semarte'; d.textContent = img.dataset.nome || ''; img.parentNode && img.parentNode.insertBefore(d, img); }
+    };
+    img.src = tentativas[0];
+    return img;
+  }
+  function pintar(id, nome, sufixo) {
+    var arte = $('arte' + sufixo);
+    arte.innerHTML = '';
+    var img = imgSteam(id, 'capsule_616x353.jpg', 'g-capa');
+    img.dataset.nome = nome;
+    arte.appendChild(img);
+    // fundo: a arte grande da biblioteca; se não tiver, a capa
+    var fundo = $('fundo' + sufixo), teste = new Image();
+    teste.onload = function () { fundo.style.backgroundImage = 'url(' + teste.src + ')'; };
+    teste.onerror = function () { fundo.style.backgroundImage = 'url(' + ST + id + '/header.jpg)'; };
+    teste.src = ST + id + '/library_hero.jpg';
+  }
+
+  function mostrar(qual) {
+    $('passo-cadastro').classList.toggle('oculto', qual !== 'cadastro');
+    $('passo-pronto').classList.toggle('oculto', qual !== 'pronto');
+    $('passos').classList.toggle('oculto', qual === 'escolha');
+    $('escolha').classList.toggle('oculto', qual === 'pronto');
+  }
+
+  fetch(API + '/api/gratis/config').then(json).then(function (c) { if (c && c.success) cfg = c; }).catch(function () {});
+
+  // ---------- escolha (grade igual à do catálogo da home) ----------
+  function card(j) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'relative aspect-[460/215] rounded-xl overflow-hidden group border border-white/5 hover:border-primary/40 transition-all text-left';
+    d.setAttribute('data-id', j.appid); d.setAttribute('data-nome', j.nome);
+    var img = imgSteam(j.appid, 'header.jpg', 'object-cover group-hover:scale-110 transition-transform duration-700 brightness-75 group-hover:brightness-100', true);
+    img.dataset.nome = j.nome;
+    img.style.cssText = 'position:absolute;height:100%;width:100%;inset:0';
+    var rod = document.createElement('div');
+    rod.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/20 to-transparent p-3 pt-8';
+    var nm = document.createElement('span');
+    nm.className = 'cat-nome text-[11px] font-black uppercase tracking-wider block';
+    nm.style.fontFamily = 'var(--font-barlow)';
+    nm.textContent = j.nome;
+    var tags = document.createElement('div');
+    tags.className = 'cat-tags';
+    tags.innerHTML = '<span class="cat-tag ok">Grátis</span>';
+    rod.appendChild(nm); rod.appendChild(tags);
+    d.appendChild(img); d.appendChild(rod);
+    return d;
+  }
+  function desenhar(lista, info) {
+    var g = $('grade');
+    g.innerHTML = '';
+    lista.forEach(function (j) { g.appendChild(card(j)); });
+    $('info').innerHTML = info || '';
+  }
+  function populares() { desenhar(POPULARES.map(function (p) { return { appid: p[0], nome: p[1] }; }), 'Os mais pedidos. Pesquisa pra ver os outros.'); }
+  populares();
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#grade [data-id]');
+    if (b) escolher({ appid: Number(b.getAttribute('data-id')), nome: b.getAttribute('data-nome') });
+  });
+  var t = null;
+  $('busca').addEventListener('input', function () {
+    clearTimeout(t);
+    var q = this.value.trim();
+    if (q.length < 2) { populares(); return; }
+    t = setTimeout(function () {
+      fetch(API + '/api/gratis/busca?q=' + encodeURIComponent(q)).then(json).then(function (r) {
+        var js = (r && r.jogos) || [];
+        if (js.length) desenhar(js, '<b class="text-primary">' + js.length + '</b> ' + (js.length === 1 ? 'jogo' : 'jogos') + ' pra liberar');
+        else desenhar([], 'Esse não tá na lista grátis. Tenta outro nome.');
+      }).catch(function () { $('info').textContent = 'Sem conexão. Tenta de novo.'; });
+    }, 250);
+  });
+
+  function escolher(j) {
+    jogo = j;
+    $('nome-jogo').textContent = j.nome;
+    pintar(j.appid, j.nome, '');
+    try { var u = new URL(location.href); u.searchParams.set('jogo', j.appid); history.replaceState(null, '', u); } catch (e) {}
+    mostrar('cadastro');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('trocar').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('escolha').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () { $('busca').focus({ preventScroll: true }); }, 400);
+  });
+
+  // ---------- WhatsApp com máscara ----------
+  $('whats').addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '').slice(0, 11);
+    var f = d;
+    if (d.length > 2) f = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) f = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    this.value = f;
+  });
+
+  // ---------- cadastro ----------
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('email').value.trim(), whats = $('whats').value;
+    $('msg').textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('msg').textContent = 'Confere o e-mail.'; return; }
+    if (whats.replace(/\D/g, '').length < 10) { $('msg').textContent = 'Confere o WhatsApp, com DDD.'; return; }
+    $('enviar').disabled = true; $('enviar').textContent = 'LIBERANDO...';
+    fetch(API + '/api/gratis/cadastro', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, whatsapp: whats, appid: jogo && jogo.appid, src: src })
+    }).then(json).then(function (r) {
+      if (!r.success) throw new Error(r.message || 'Não deu certo agora. Tenta de novo em 1 minuto.');
+      if (r.download) cfg.download = r.download;
+      if (r.grupo) cfg.grupo = r.grupo;
+      try { fbq('track', 'Lead', { content_name: r.jogo && r.jogo.nome }); } catch (e) {}
+      try { localStorage.setItem('almaz_gratis', JSON.stringify({ key: r.key, jogo: r.jogo })); } catch (e) {}
+      pronto(r.key, r.jogo || jogo);
+    }).catch(function (err) {
+      $('msg').textContent = err.message || 'Sem conexão. Tenta de novo.';
+    }).then(function () { $('enviar').disabled = false; $('enviar').textContent = 'LIBERAR MEU JOGO'; });
+  });
+
+  function pronto(key, j) {
+    $('key').textContent = key;
+    $('nome-jogo2').textContent = j.nome;
+    pintar(j.appid, j.nome, '2');
+    $('aviso-cel').classList.toggle('oculto', !celular);
+    if (cfg.download) { $('baixar').href = cfg.download; $('baixar').classList.remove('oculto'); $('sem-download').classList.add('oculto'); }
+    else { $('baixar').classList.add('oculto'); $('sem-download').classList.remove('oculto'); }
+    if (cfg.grupo) { $('grupo').href = cfg.grupo; $('grupo').classList.remove('oculto'); }
+    mostrar('pronto');
+    window.scrollTo(0, 0);
+  }
+  $('copiar').addEventListener('click', function () {
+    var k = $('key').textContent, b = this;
+    var ok = function () { b.textContent = 'COPIADA'; setTimeout(function () { b.textContent = 'COPIAR'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(k).then(ok, ok);
+    else { var r = document.createRange(); r.selectNode($('key')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); ok(); }
+  });
+
+  // ---------- entrada ----------
+  var salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem('almaz_gratis') || 'null'); } catch (e) {}
+  var pedido = Number(qs.get('jogo')) || 0;
+  if (salvo && salvo.key && (!pedido || pedido === (salvo.jogo && salvo.jogo.appid))) {
+    jogo = salvo.jogo;
+    fetch(API + '/api/gratis/config').then(json).then(function (c) { if (c && c.success) cfg = c; }).catch(function () {})
+      .then(function () { pronto(salvo.key, salvo.jogo); });
+    return;
+  }
+  if (pedido) {
+    fetch(API + '/api/gratis/jogo/' + pedido).then(json).then(function (r) {
+      if (r && r.success) escolher({ appid: r.appid, nome: r.nome });
+      else mostrar('escolha');
+    }).catch(function () { mostrar('escolha'); });
+  } else {
+    mostrar('escolha');
+  }
+})();
+</script>
+</body>
+</html>
